@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhD. (C) Mauricio Alfonso Mora Aros — Apps Educativas, Deporte y Ciencia</title>
+  <meta name="description" content="Portafolio oficial de aplicaciones móviles (Android e iOS) y servicios de desarrollo e implementación para colegios, clubes deportivos y gimnasios. PhD. (C) Mauricio Alfonso Mora Aros." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #070d1b;
+      --bg-2: #0d1629;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 15% 10%, #172554 0%, #070d1b 50%, #040711 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 13, 27, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 44px; height: 44px; border-radius: 11px; background: #fff; padding: 3px; border: 2px solid #34d399; object-fit: contain; }
+    .brand-title { font-size: 0.96rem; font-weight: 900; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 0.72rem; color: #93c5fd; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 700; color: #cbd5e1; }
+    .nav-links a:hover { color: #38bdf8; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 0.88rem;
+      border: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,0.35); }
+    .btn-wa { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 8px 20px rgba(16,185,129,0.35); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b1120; }
+    .btn-outline { background: rgba(15,23,42,0.75); border: 1.5px solid rgba(148,163,184,0.35); color: #e2e8f0; }
+    .btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: 10px; }
+
+    /* HERO */
+    .hero { padding: 62px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    .pill {
+      display: inline-block; padding: 5px 13px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45);
+      color: #6ee7b7; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 span { background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.02rem; color: #cbd5e1; margin-bottom: 24px; max-width: 600px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px; text-align: center; min-width: 0;
+    }
+    .stat-val { font-size: 1.18rem; font-weight: 900; color: #38bdf8; }
+    .stat-lbl { font-size: 0.66rem; color: var(--muted); font-weight: 700; text-transform: uppercase; overflow-wrap: break-word; }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.95), rgba(30,58,138,0.55));
+      border: 1.5px solid rgba(56,189,248,0.4); border-radius: 24px; padding: 26px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .hero-card img { width: 138px; height: 138px; border-radius: 26px; background: #fff; padding: 8px; border: 3px solid #34d399; margin-bottom: 14px; object-fit: contain; }
+    .hero-card h3 { font-size: 1.12rem; font-weight: 900; color: #fde68a; }
+    .hero-card p { font-size: 0.84rem; color: #cbd5e1; margin: 6px 0 14px; }
+    .cred-list { text-align: left; font-size: 0.78rem; color: #e2e8f0; background: rgba(7,13,27,0.7); border-radius: 14px; padding: 12px 14px; line-height: 1.7; border: 1px solid var(--border); }
+
+    /* SECTIONS */
+    section { padding: 52px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 900; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* APPS GRID */
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .app-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .app-card:hover { border-color: rgba(56,189,248,0.55); transform: translateY(-3px); }
+    .app-top { display: flex; align-items: center; gap: 14px; margin-bottom: 13px; }
+    .app-icon { width: 68px; height: 68px; border-radius: 16px; border: 2px solid rgba(56,189,248,0.45); object-fit: cover; flex-shrink: 0; background: #0b1120; }
+    .app-name { font-size: 1.06rem; font-weight: 900; color: #fff; }
+    .app-tag { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-top: 4px; text-transform: uppercase; }
+    .tag-green { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+    .tag-blue { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.45); }
+    .tag-gold { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+    .app-desc { font-size: 0.87rem; color: #cbd5e1; margin-bottom: 14px; }
+    .app-bullets { list-style: none; font-size: 0.81rem; color: #94a3b8; margin-bottom: 16px; }
+    .app-bullets li { margin-bottom: 5px; padding-left: 16px; position: relative; }
+    .app-bullets li::before { content: "✓"; color: #34d399; font-weight: 900; position: absolute; left: 0; }
+    .store-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* SERVICES GRID */
+    .services-wrap { background: linear-gradient(180deg, rgba(15,23,42,0.55), rgba(7,13,27,0.85)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .srv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .srv-card {
+      background: rgba(15,23,42,0.92); border: 1.5px solid rgba(59,130,246,0.3); border-radius: 20px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .srv-card.featured { border-color: #10b981; box-shadow: 0 12px 32px rgba(16,185,129,0.16); }
+    .srv-badge { font-size: 0.72rem; font-weight: 900; color: #34d399; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+    .srv-card h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 10px; color: #fff; }
+    .srv-card p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 14px; }
+
+    /* ABOUT BANNER */
+    .about-card {
+      background-image: linear-gradient(110deg, rgba(7,13,27,0.94) 42%, rgba(15,23,42,0.82) 100%), url('assets/autor.jpg');
+      background-size: cover; background-position: center top;
+      border: 1px solid rgba(56,189,248,0.35); border-radius: 24px; padding: 34px 30px;
+    }
+    .about-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: center; }
+
+    /* FOOTER */
+    footer { padding: 32px 0 42px; border-top: 1px solid var(--border); text-align: center; font-size: 0.84rem; color: var(--muted); }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; font-weight: 700; color: #cbd5e1; }
+    .footer-links a:hover { color: #38bdf8; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <img src="assets/logo.png" alt="Logo Deporte Ciencia Ejercicio Salud" />
+        <div>
+          <div class="brand-title">MAURICIO MORA APPS</div>
+          <div class="brand-sub">Deporte • Ciencia • Educación • Tecnología</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#apps">Aplicaciones</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#autor">Autor</a>
+        <a href="soporte.html">Soporte</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/573152649124?text=Hola%20Prof.%20Mauricio%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20apps%20y%20servicios." target="_blank" rel="noopener">📲 WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO PRINCIPAL -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Educación • Deporte • Salud • Android &amp; iOS</span>
+        <h1>Aplicaciones Científicas y Soluciones Digitales para <span>Colegios, Clubes y Entrenadores</span></h1>
+        <p>
+          Herramientas móviles diseñadas desde el rigor pedagógico y deportivo por el <b>PhD. (C) Mauricio Alfonso Mora Aros</b>.
+          Descarga nuestras apps gratuitas en Google Play y App Store, o contrata implementación llave en mano y desarrollo a la medida para tu institución.
+        </p>
+        <div class="hero-ctas">
+          <a href="#apps" class="btn btn-primary">📱 Ver Catálogo de Apps</a>
+          <a href="#servicios" class="btn btn-wa">🚀 Cotizar Implementación / App</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-val">5+</div>
+            <div class="stat-lbl">Apps Especializadas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">iOS &amp; Android</div>
+            <div class="stat-lbl">Tiendas Oficiales</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl">Rigor Científico</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="assets/logo.png" alt="Emblema Deporte Ciencia Ejercicio Salud" />
+        <h3>PhD. (C) Mauricio Alfonso Mora Aros</h3>
+        <p>Investigador, Docente y Desarrollador de Tecnología Educativa y Deportiva — Bogotá, D.C., Colombia</p>
+        <div class="cred-list">
+          • PhD (c) Educación — CESUMA<br/>
+          • Mg. Actividad Física y Salud — UDCA<br/>
+          • Esp. Biometodología del Entrenamiento — UDCA<br/>
+          • Esp. Docencia Universitaria — ULC<br/>
+          • Lic. Educación Física, Recreación y Deportes — UPN
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE APPS -->
+  <section id="apps">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Nuestras Aplicaciones Oficiales</h2>
+        <p>Publicadas en Google Play Store y Apple App Store. Descárgalas gratis y utilízalas hoy mismo en tu colegio, club o centro de entrenamiento.</p>
+      </div>
+
+      <div class="apps-grid">
+
+        <!-- APP 1: ASISTENCIA ESCOLAR PRO -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <img class="app-icon" src="assets/icon-asistencia.png" alt="Asistencia Escolar PRO" />
+              <div>
+                <div class="app-name">ASISTENCIA ESCOLAR PRO v2.0</div>
+                <span class="tag tag-green">Gestión Escolar • Ley 1581</span>
+              </div>
+            </div>
+            <p class="app-desc">Control de asistencia hora a hora en tiempo real para colegios públicos y privados sin pagar servidores, conectado a Google Sheets propio.</p>
+            <ul class="app-bullets">
+              <li>Llamado a lista en 15 segundos + Modo Offline inteligente</li>
+              <li>Detector automático de evasión de clase y excusas (E)</li>
+              <li>Portal privado para padres (Documento + PIN) y cambio de clave tipo banco</li>
+              <li>Exportación a Excel, PDF institucional y escudo del colegio</li>
+            </ul>
+          </div>
+          <div class="store-btns">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=appinventor.ai_maoalf72.ASISTENCIA_ESCOLAR_PRO" target="_blank" rel="noopener">▶ Google Play</a>
+            <a class="btn btn-outline btn-sm" href="https://apps.apple.com/co/app/asistencia-escolar-pro/id6850446713" target="_blank" rel="noopener">📱 App Store (iOS)</a>
+            <a class="btn btn-outline btn-sm" href="recursos/MANUAL_USO_ASISTENCIA_ESCOLAR_PRO.pdf" target="_blank">📄 Manual PDF</a>
+            <a class="btn btn-outline btn-sm" href="recursos/CODIGO_GOOGLE_APPS_SCRIPT_ASISTENCIA.gs" download>⚙️ Script Sheets</a>
+          </div>
+        </article>
+
+        <!-- APP 2: TEST DE COOPER -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <img class="app-icon" src="assets/icon-cooper.png" alt="Test de Cooper" />
+              <div>
+                <div class="app-name">TEST DE COOPER PRO</div>
+                <span class="tag tag-blue">GPS Kalman • Mapa en Vivo</span>
+              </div>
+            </div>
+            <p class="app-desc">Evaluación de resistencia aeróbica de 12 minutos con GPS de precisión científica, mapa del recorrido y cálculo automático de VO2máx.</p>
+            <ul class="app-bullets">
+              <li>Filtro GPS Kalman 2D anti-zigzag + velocidad Doppler</li>
+              <li>Mapa del recorrido en vivo (Calles/Satélite) incrustado en PDF</li>
+              <li>Parciales cada 3 min, proyección a 12 min y vibración háptica</li>
+              <li>Modo Individual y Grupal para clases y clubes deportivos</li>
+            </ul>
+          </div>
+          <div class="store-btns">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=appinventor.ai_maoalf72.KCOOPER" target="_blank" rel="noopener">▶ Google Play</a>
+            <a class="btn btn-outline btn-sm" href="https://apps.apple.com/co/app/test-de-cooper/id6848395758" target="_blank" rel="noopener">📱 App Store (iOS)</a>
+          </div>
+        </article>
+
+        <!-- APP 3: TEST DE LUC LEGGER -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <img class="app-icon" src="assets/icon-leger.png" alt="Test de Luc Legger" />
+              <div>
+                <div class="app-name">TEST DE LUC LEGGER</div>
+                <span class="tag tag-blue">Course-Navette • VO2máx</span>
+              </div>
+            </div>
+            <p class="app-desc">Aplicación oficial para ejecutar el Test Course-Navette (20 metros) con pitidos calibrados, control grupal y reporte científico instantáneo.</p>
+            <ul class="app-bullets">
+              <li>Audio de periodos y paliers calibrado con precisión</li>
+              <li>Cálculo automático de VO2máx, VAM y baremos por edad y sexo</li>
+              <li>Evaluación simultánea de grupos de estudiantes o atletas</li>
+              <li>Exportación de resultados oficiales en PDF y Excel</li>
+            </ul>
+          </div>
+          <div class="store-btns">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=appinventor.ai_maoalf72.TESTLEGGER" target="_blank" rel="noopener">▶ Google Play</a>
+            <a class="btn btn-outline btn-sm" href="https://apps.apple.com/co/app/test-de-luc-legger/id6845057474" target="_blank" rel="noopener">📱 App Store (iOS)</a>
+          </div>
+        </article>
+
+        <!-- APP 4: PLANIFICACIÓN DE PESAS PRO -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <img class="app-icon" src="assets/icon-pesas.png" alt="Planificación de Pesas PRO" />
+              <div>
+                <div class="app-name">PLANIFICACIÓN DE PESAS PRO</div>
+                <span class="tag tag-gold">Fuerza • Macrociclos • 1RM</span>
+              </div>
+            </div>
+            <p class="app-desc">Sistema metodológico completo para entrenadores y deportistas: cálculo de 1RM, prescripción por zonas de intensidad y control multideporte.</p>
+            <ul class="app-bullets">
+              <li>Fórmulas validadas (Gorostiaga, Brzycki, Epley) y baremos ACSM/OMS</li>
+              <li>Diseño de macrociclos, mesociclos y sesiones personalizadas</li>
+              <li>Control de IMC, composición corporal y práctica multideporte GPS</li>
+              <li>Exportación de planes profesionales en PDF con gráficas</li>
+            </ul>
+          </div>
+          <div class="store-btns">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=appinventor.ai_maoalf72.PLANIFICACION_PESAS" target="_blank" rel="noopener">▶ Google Play</a>
+            <a class="btn btn-outline btn-sm" href="https://apps.apple.com/co/app/planificacion-de-pesas-pro/id6848742398" target="_blank" rel="noopener">📱 App Store (iOS)</a>
+          </div>
+        </article>
+
+        <!-- APP 5: VALORACIÓN FÍSICA PRO -->
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <img class="app-icon" src="assets/icon-valoracion.png" alt="Valoración Física PRO" />
+              <div>
+                <div class="app-name">VALORACIÓN FÍSICA PRO</div>
+                <span class="tag tag-green">Batería Integral • Salud</span>
+              </div>
+            </div>
+            <p class="app-desc">Batería integral de valoración antropométrica y condición física para educación física, entrenamiento deportivo y promoción de la salud.</p>
+            <ul class="app-bullets">
+              <li>Evaluación antropométrica, flexibilidad, fuerza y resistencia</li>
+              <li>Clasificación inmediata por rangos saludables y rendimiento</li>
+              <li>Seguimiento evolutivo por estudiante o deportista</li>
+              <li>Generación de informes listos para entrega institucional</li>
+            </ul>
+          </div>
+          <div class="store-btns">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=appinventor.ai_maoalf72.VALORACION_FISICA_PRO" target="_blank" rel="noopener">▶ Google Play</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS PROFESIONALES (MONETIZACIÓN) -->
+  <section id="servicios" class="services-wrap">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Servicios Profesionales e Implementación a la Medida</h2>
+        <p>¿Quieres llevar esta tecnología con el sello de tu institución, colegio, club o gimnasio? Te acompaño de principio a fin.</p>
+      </div>
+
+      <div class="srv-grid">
+        <div class="srv-card featured">
+          <div>
+            <div class="srv-badge">⭐ Más solicitado por Colegios</div>
+            <h3>Implementación "Llave en Mano" de Asistencia Escolar PRO</h3>
+            <p>Dejamos el sistema funcionando al 100% en tu institución sin costos mensuales de servidores.</p>
+            <ul class="app-bullets">
+              <li>Configuración completa de Google Sheets privado y script LockService</li>
+              <li>Importación de listados de estudiantes, docentes y generación de claves Ley 1581</li>
+              <li>Personalización con escudo oficial y nombre del colegio</li>
+              <li>Taller virtual de capacitación (1 hora) para Coordinación y Docentes + soporte</li>
+            </ul>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/573152649124?text=Hola%20Prof.%20Mauricio%2C%20quiero%20cotizar%20la%20implementaci%C3%B3n%20Llave%20en%20Mano%20de%20Asistencia%20Escolar%20PRO%20para%20mi%20colegio." target="_blank" rel="noopener">📲 Cotizar para mi Colegio</a>
+        </div>
+
+        <div class="srv-card">
+          <div>
+            <div class="srv-badge">📱 Desarrollo Móvil Android &amp; iOS</div>
+            <h3>Apps Educativas, Deportivas o Empresariales a la Medida</h3>
+            <p>Transformo tus formatos de Excel, baterías de evaluación o procesos administrativos en una aplicación móvil propia con tu marca.</p>
+            <ul class="app-bullets">
+              <li>Diseño moderno para Android (Google Play) y iPhone/iPad (App Store)</li>
+              <li>Reportes automáticos en PDF y Excel con el logotipo de tu entidad</li>
+              <li>Conexión en la nube con Google Sheets sin servidores costosos</li>
+              <li>Ideal para ligas, clubes deportivos, gimnasios, escuelas e investigadores</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/573152649124?text=Hola%20Prof.%20Mauricio%2C%20tengo%20una%20idea%20para%20desarrollar%20una%20app%20a%20la%20medida%20y%20quiero%20cotizar." target="_blank" rel="noopener">💡 Cotizar mi App a la Medida</a>
+        </div>
+
+        <div class="srv-card">
+          <div>
+            <div class="srv-badge">🎓 Formación y Consultoría</div>
+            <h3>Talleres, Conferencias y Asesoría Científico-Deportiva</h3>
+            <p>Capacitación práctica para docentes de Educación Física, entrenadores, directivos escolares y estudiantes universitarios.</p>
+            <ul class="app-bullets">
+              <li>Evaluación de la condición física asistida por tecnología móvil</li>
+              <li>Planificación metodológica del entrenamiento de fuerza y resistencia</li>
+              <li>Transformación digital escolar con herramientas gratuitas</li>
+              <li>Modalidad virtual (Colombia y Latinoamérica) o presencial en Bogotá</li>
+            </ul>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/573152649124?text=Hola%20Prof.%20Mauricio%2C%20deseo%20informaci%C3%B3n%20sobre%20talleres%20o%20asesor%C3%ADa%20acad%C3%A9mica%20y%20deportiva." target="_blank" rel="noopener">📅 Solicitar Taller / Asesoría</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL AUTOR -->
+  <section id="autor">
+    <div class="container">
+      <div class="about-card">
+        <div class="about-grid">
+          <div>
+            <span class="pill">Autoría y Respaldo Académico</span>
+            <h2 style="font-size:1.75rem; font-weight:900; margin-bottom:10px; color:#fde68a;">PhD. (C) Mauricio Alfonso Mora Aros</h2>
+            <p style="color:#e2e8f0; margin-bottom:14px;">
+              Educador, investigador y apasionado por unir la <b>ciencia del deporte y la pedagogía</b> con la <b>tecnología móvil accesible</b>.
+              Cada aplicación nace de necesidades reales en patios escolares, pistas atléticas y gimnasios, buscando democratizar herramientas profesionales de alta precisión.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-wa" href="https://wa.me/573152649124?text=Hola%20Prof.%20Mauricio%2C%20me%20comunico%20desde%20su%20p%C3%A1gina%20web." target="_blank" rel="noopener">📲 Escribir por WhatsApp (+57 315 264 9124)</a>
+              <a class="btn btn-outline" href="mailto:maoalf72@gmail.com">📧 maoalf72@gmail.com</a>
+            </div>
+          </div>
+          <div style="background:rgba(7,13,27,0.82); border:1px solid var(--border); border-radius:16px; padding:18px; font-size:0.84rem; line-height:1.8; color:#f1f5f9;">
+            <div style="font-weight:900; color:#38bdf8; margin-bottom:6px;">FORMACIÓN ACADÉMICA</div>
+            • PhD (c) Educación — CESUMA<br/>
+            • Mg. Actividad Física y Salud — UDCA<br/>
+            • Esp. Biometodología del Entrenamiento Deportivo — UDCA<br/>
+            • Esp. Docencia Universitaria — ULC<br/>
+            • Lic. Educación Física, Recreación y Deportes — UPN<br/>
+            • 📍 Bogotá, D.C., Colombia
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#apps">Aplicaciones</a>
+        <a href="#servicios">Servicios</a>
+        <a href="soporte.html">Soporte Técnico</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+        <a href="mailto:maoalf72@gmail.com">Contacto</a>
+      </div>
+      <p>© 2026 PhD. (C) Mauricio Alfonso Mora Aros — Deporte • Ciencia • Ejercicio • Salud • Bogotá, D.C., Colombia.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
