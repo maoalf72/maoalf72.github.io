@@ -87,7 +87,7 @@
     (function () {
       const params = new URLSearchParams(location.search);
       let activeCode = (params.get('m') || '').toUpperCase().trim();
-      const fbUrl = (params.get('fb') || '').trim().replace(/\/+$/, '');
+      const fbUrl = (params.get('fb') || 'https://marcador-en-vivo-3a0bb-default-rtdb.firebaseio.com').trim().replace(/\/+$/, '');
       let pollTimer = null;
 
       function esc(s) {
