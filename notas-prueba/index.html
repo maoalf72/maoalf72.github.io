@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b162c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NOTAS Y LOGROS PRO — Cuaderno Docente y Plantillas SED</title>
+  <meta name="description" content="Cuaderno docente 100% offline para Primaria y Bachillerato: asistencia diaria, calificación por 1 a 5 dimensiones, horario de clases, reportes PDF e importación/exportación oficial de plantillas .xls de Apoyo Escolar SED." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <script>window.NL_EDITION = 'PRO';</script>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-sed-input" accept=".xls,.xlsx,.csv" style="display:none" />
+  <input type="file" id="file-backup-input" accept=".json" style="display:none" />
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">📘</div>
+        <div class="brand-text">
+          <h1 class="brand-title">
+            NOTAS Y LOGROS <span id="edition-badge" class="edition-pill">PRO</span>
+          </h1>
+          <p class="brand-sub" id="header-sub">100 % Offline · Primaria, Bachillerato y Apoyo Escolar SED</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-btn-sed" onclick="openSedImportPicker()">
+          📂 <span class="hide-xs">Plantilla SED</span>
+        </button>
+        <button type="button" class="hdr-btn" onclick="toggleTheme()" id="btn-theme" title="Cambiar tema claro/oscuro">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DESKTOP NAV ==================== -->
+  <nav class="desktop-nav" aria-label="Navegación principal">
+    <div class="desktop-nav-inner">
+      <button type="button" class="dnav-btn active" data-view="today" onclick="switchView('today')">📅 Mi Día</button>
+      <button type="button" class="dnav-btn" data-view="courses" onclick="switchView('courses')">🏫 Cursos y Materias</button>
+      <button type="button" class="dnav-btn" data-view="gradebook" onclick="switchView('gradebook')">📋 Planilla</button>
+      <button type="button" class="dnav-btn" data-view="export" onclick="switchView('export')">📤 Exportar SED / PDF</button>
+      <button type="button" class="dnav-btn" data-view="settings" onclick="switchView('settings')">⚙️ Ajustes</button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="app-main">
+
+    <!-- Demo Notice Banner -->
+    <div id="demo-banner" class="demo-banner" style="display:none;">
+      <div>
+        <strong>✨ Estás viendo cursos de demostración (nombres 100 % ficticios).</strong>
+        Puedes probar todo o importar tu propia plantilla <code>.xls</code> de Apoyo Escolar SED.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-emerald" onclick="openSedImportPicker()">📂 Importar mi .xls SED</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="clearDemoData()">🧹 Empezar en limpio</button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: MI DÍA (INICIO) ==================== -->
+    <section id="view-today" class="view-section active">
+      <div class="kpi-grid" id="home-kpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">⚡ Acciones Rápidas</h2>
+            <p class="card-sub">Todo funciona sin internet. Tus claves de Apoyo Escolar jamás se solicitan.</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:9px;">
+          <button type="button" class="btn btn-emerald" onclick="openSedImportPicker()">📂 Importar Plantilla SED (.xls)</button>
+          <button type="button" class="btn btn-primary" onclick="openNewClassModal()">➕ Nuevo Curso / Materia</button>
+          <button type="button" class="btn btn-outline" onclick="switchView('gradebook')">📋 Ir a Planilla Activa</button>
+          <button type="button" class="btn btn-outline" onclick="switchView('export')">📤 Exportar a Apoyo Escolar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">📅 Mi Horario de Hoy (<span id="today-day-label">Lunes</span>)</h2>
+            <p class="card-sub">Toca una clase para entrar directo a asistencia o notas de esa hora.</p>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <select id="today-day-select" class="input" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderToday()">
+              <option value="1">Lunes</option>
+              <option value="2">Martes</option>
+              <option value="3">Miércoles</option>
+              <option value="4">Jueves</option>
+              <option value="5">Viernes</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-soft-blue" onclick="openScheduleModal()">🕒 Editar Horario</button>
+          </div>
+        </div>
+        <div id="today-schedule-list" class="today-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🚀 Acceso Rápido a tus Clases</h2>
+            <p class="card-sub">Primaria (1 curso con varias materias) y Bachillerato (1 materia en varios cursos) en el mismo lugar.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchView('courses')">Ver todos →</button>
+        </div>
+        <div id="home-quick-classes" class="class-chip-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CURSOS Y MATERIAS ==================== -->
+    <section id="view-courses" class="view-section">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🏫 Mis Cursos y Materias</h2>
+            <p class="card-sub">Cambia la vista según dictes en Primaria, Primaria rotativa o Bachillerato.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="seg-bar">
+              <button type="button" class="seg-btn active" id="seg-by-course" onclick="setCourseGroupMode('course')">🏫 Por Curso</button>
+              <button type="button" class="seg-btn" id="seg-by-subject" onclick="setCourseGroupMode('subject')">📚 Por Materia</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-emerald" onclick="openSedImportPicker()">📂 Importar .xls</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openNewClassModal()">➕ Agregar</button>
+          </div>
+        </div>
+        <div id="courses-container" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PLANILLA ACTIVA ==================== -->
+    <section id="view-gradebook" class="view-section">
+      <div class="active-class-bar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1; min-width:220px;">
+          <select id="active-class-select" class="active-class-select" onchange="selectActiveClass(this.value)"></select>
+          <span id="active-class-sed-badge"></span>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button type="button" class="hdr-btn" onclick="openStudentsModal()">👥 Estudiantes</button>
+          <button type="button" class="hdr-btn hdr-btn-sed" onclick="switchView('export')">📤 Exportar</button>
+        </div>
+      </div>
+
+      <div id="gradebook-empty" class="card empty-box" style="display:none;">
+        <div class="empty-ico">📘</div>
+        <h3 style="margin:0 0 6px;">Aún no tienes cursos ni clases creadas</h3>
+        <p style="margin:0 0 14px;">Importa una plantilla <b>.xls</b> de Apoyo Escolar SED o crea tu primer curso manual.</p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald" onclick="openSedImportPicker()">📂 Importar Plantilla SED (.xls)</button>
+          <button type="button" class="btn btn-primary" onclick="openNewClassModal()">➕ Crear Curso Manual</button>
+        </div>
+      </div>
+
+      <div id="gradebook-workspace">
+        <div class="subtabs">
+          <button type="button" class="subtab active" data-sub="attendance" onclick="switchGbTab('attendance')">✅ Asistencia</button>
+          <button type="button" class="subtab" data-sub="grades" onclick="switchGbTab('grades')">📝 Calificaciones</button>
+          <button type="button" class="subtab" data-sub="summary" onclick="switchGbTab('summary')">🏆 Resumen SED y Logros</button>
+          <button type="button" class="subtab" data-sub="dims" onclick="switchGbTab('dims')">⚙️ Dimensiones y SED</button>
+        </div>
+
+        <!-- Subtab A: Attendance -->
+        <div id="gb-tab-attendance" class="gb-panel"></div>
+
+        <!-- Subtab B: Grades -->
+        <div id="gb-tab-grades" class="gb-panel" style="display:none;"></div>
+
+        <!-- Subtab C: SED Summary & Logros -->
+        <div id="gb-tab-summary" class="gb-panel" style="display:none;"></div>
+
+        <!-- Subtab D: Dimensions & SED Config -->
+        <div id="gb-tab-dims" class="gb-panel" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: EXPORTAR SED Y PDF ==================== -->
+    <section id="view-export" class="view-section">
+      <div id="export-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: AJUSTES Y RESPALDO ==================== -->
+    <section id="view-settings" class="view-section">
+      <div id="settings-container"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button type="button" class="bnav-btn active" data-view="today" onclick="switchView('today')">
+      <span class="bnav-ico">📅</span><span>Mi Día</span>
+    </button>
+    <button type="button" class="bnav-btn" data-view="courses" onclick="switchView('courses')">
+      <span class="bnav-ico">🏫</span><span>Cursos</span>
+    </button>
+    <button type="button" class="bnav-btn" data-view="gradebook" onclick="switchView('gradebook')">
+      <span class="bnav-ico">📋</span><span>Planilla</span>
+    </button>
+    <button type="button" class="bnav-btn" data-view="export" onclick="switchView('export')">
+      <span class="bnav-ico">📤</span><span>Exportar</span>
+    </button>
+    <button type="button" class="bnav-btn" data-view="settings" onclick="switchView('settings')">
+      <span class="bnav-ico">⚙️</span><span>Ajustes</span>
+    </button>
+  </nav>
+
+  <!-- ==================== UNIVERSAL MODAL ==================== -->
+  <div id="app-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-title">Ventana</h3>
+        <button type="button" class="icon-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== PRINT / PDF AREA ==================== -->
+  <div id="print-area"></div>
+
+  <!-- Offline Scripts (Zero CDN dependency!) -->
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="sed_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
